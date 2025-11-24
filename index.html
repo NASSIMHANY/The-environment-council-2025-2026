@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The City School Sharjah - Environment Council 2025-2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- Frutiger Aero Core Styles --- */
+        :root {
+            --glass-border: rgba(255, 255, 255, 0.8); /* Brighter border */
+            --glass-bg: rgba(255, 255, 255, 0.45);
+            --gloss-highlight: rgba(255, 255, 255, 0.9);
+            --frutiger-blue: #0A4795; /* School Brand Blue adapted */
+            --frutiger-green: #74c243;
+            --frutiger-cyan: #00d2ff;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            overflow-x: hidden;
+            /* Enhanced background for vibrancy */
+            background: linear-gradient(to bottom, #00bfff 0%, #ccf5ff 30%, #ffffff 50%, #8cff4d 70%, #469613 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        /* The Classic "Terra" Background Overlay - Made brighter */
+        .aero-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 50% 10%, rgba(255,255,255,0.7) 0%, transparent 60%), /* Intense Sun glare */
+                linear-gradient(180deg, #1e90ff 0%, #87cefa 45%, #ffffff 50%, #7cfc00 50%, #32cd32 100%);
+            background-size: cover;
+            opacity: 0.9;
+        }
+
+        /* Floating Bubbles Animation - More visible and glossy */
+        .bubbles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .bubble {
+            position: absolute;
+            /* Stronger light source on the bubble */
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0.2));
+            border-radius: 50%;
+            /* Tinted shadow for depth */
+            box-shadow: 0 0 15px rgba(0, 100, 255, 0.4), inset 0 0 10px rgba(255, 255, 255, 0.8);
+            animation: floatUp linear infinite;
+            opacity: 0.8;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) scale(0.8); opacity: 0; }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+
+        /* Aero Glass Cards - Made to scream 'Glass' */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.75); /* Less transparency */
+            backdrop-filter: blur(15px); /* Stronger blur */
+            -webkit-backdrop-filter: blur(15px);
+            border: 1.5px solid var(--glass-border);
+            border-top: 2px solid rgba(255,255,255,0.95); /* Stronger highlight */
+            box-shadow: 
+                0 6px 15px rgba(0, 0, 0, 0.2), /* Deeper shadow */
+                inset 0 1px 0 rgba(255, 255, 255, 0.8), /* Stronger inner gloss */
+                inset 0 10px 30px rgba(255, 255, 255, 0.3); /* Stronger inner light */
+            border-radius: 20px; /* Slightly larger radius */
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Bounce transition */
+        }
+        .glass-panel:hover {
+            transform: translateY(-2px) scale(1.01);
+        }
+
+        /* Title Glow Animation */
+        @keyframes pulseGlow {
+            0%, 100% { text-shadow: 0 0 8px rgba(255, 255, 255, 1), 0 0 12px var(--frutiger-blue), 0 0 5px rgba(0, 0, 0, 0.3); }
+            50% { text-shadow: 0 0 12px rgba(255, 255, 255, 1), 0 0 20px #00d2ff, 0 0 8px rgba(0, 0, 0, 0.5); }
+        }
+
+        .aero-title-glow {
+            animation: pulseGlow 4s infinite ease-in-out;
+            will-change: text-shadow;
+        }
+
+        /* Glossy Buttons */
+        .btn-gloss {
+            /* Existing styles are good for gloss */
+            background: linear-gradient(180deg, #5effff 0%, #00aaff 49%, #0088cc 50%, #0055aa 100%);
+            border: 1px solid #004488;
+            color: white;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+            box-shadow: 
+                0 2px 4px rgba(0,0,0,0.3),
+                inset 0 1px 0 rgba(255,255,255,0.6),
+                inset 0 -1px 0 rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        
+        /* Calendar Styling */
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+            text-align: center;
+        }
+        .calendar-header {
+            font-weight: 700;
+            color: var(--frutiger-blue);
+            padding: 8px 0;
+            border-bottom: 2px solid rgba(0, 75, 160, 0.2);
+        }
+        .calendar-day {
+            padding: 8px 0;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.4);
+            transition: background-color 0.2s;
+            position: relative;
+            border: 1px solid transparent;
+        }
+        .calendar-day:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.8);
+            cursor: pointer;
+            border: 1px solid rgba(0, 150, 255, 0.3);
+        }
+        .calendar-day.active {
+            box-shadow: 0 0 5px rgba(0, 150, 255, 0.5);
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Background Elements -->
+    <div class="aero-bg"></div>
+    <div class="bubbles" id="bubbles-container"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-50 glass-panel mx-4 mt-4 mb-8 px-6 py-3 flex justify-between items-center rounded-full">
+        <div class="flex items-center gap-3">
+            <!-- Logo Simulation -->
+            <div class="w-10 h-10 bg-gradient-to-b from-yellow-300 to-yellow-500 rounded-full shadow-md flex items-center justify-center border-2 border-white">
+                <i class="fas fa-leaf text-green-700 text-lg"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-xl text-[#0A4795] leading-none tracking-tight">TCSI Sharjah</h1>
+                <span class="text-xs text-gray-600 font-semibold tracking-wider uppercase">Environment Council</span>
+            </div>
+        </div>
+        
+        <div class="hidden md:flex gap-4">
+            <a href="#home" class="btn-gloss px-6 py-2 rounded-full font-bold text-sm no-underline hover:text-white">Home</a>
+            <a href="#stats" class="btn-gloss px-6 py-2 rounded-full font-bold text-sm no-underline hover:text-white">Impact</a>
+            <a href="#agenda" class="btn-gloss px-6 py-2 rounded-full font-bold text-sm no-underline hover:text-white">Agenda</a>
+            <a href="#plans" class="btn-gloss px-6 py-2 rounded-full font-bold text-sm no-underline hover:text-white">Plans</a>
+            <a href="#gallery" class="btn-gloss px-6 py-2 rounded-full font-bold text-sm no-underline hover:text-white">Gallery</a>
+        </div>
+        
+        <!-- Mobile Menu Button -->
+        <button class="md:hidden text-[#0A4795] text-2xl">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+
+    <!-- Main Content Container -->
+    <div class="container mx-auto px-4 pb-20">
+
+        <!-- Hero Section (Updated Year and Glow) -->
+        <section id="home" class="text-center mb-12 relative">
+            <div class="glass-panel p-10 max-w-4xl mx-auto transform hover:scale-[1.01] transition-transform duration-300">
+                <div class="absolute -top-10 -left-10 w-32 h-32 bg-white rounded-full opacity-20 blur-2xl"></div>
+                
+                <h2 class="text-4xl md:text-6xl font-extrabold text-[#0A4795] mb-4 drop-shadow-md aero-title-glow">
+                    Building a Greener Future
+                </h2>
+                <p class="text-xl md:text-2xl text-gray-700 mb-8 font-semibold">
+                    The City School Sharjah <span class="text-green-600">Environment Council</span>
+                    <br><span class="text-lg opacity-80">2025 - 2026</span>
+                </p>
+                
+                <div class="flex justify-center gap-6">
+                    <button onclick="openMissionModal()" class="btn-gloss btn-gloss-green text-lg px-8 py-3 rounded-full font-bold shadow-lg flex items-center gap-2 transition hover:scale-105">
+                        <i class="fas fa-seedling"></i> Join Our Mission
+                    </button>
+                    <button onclick="openLearnMoreModal()" class="btn-gloss text-lg px-8 py-3 rounded-full font-bold shadow-lg flex items-center gap-2 transition hover:scale-105">
+                        <i class="fas fa-info-circle"></i> Learn More
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mission Modal (Hidden by default) - Content kept for detail -->
+        <div id="mission-modal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4">
+            <!-- Backdrop -->
+            <div class="absolute inset-0 bg-black/30 backdrop-blur-sm" onclick="closeMissionModal()"></div>
+            
+            <!-- Modal Window -->
+            <div class="glass-panel w-full max-w-2xl p-0 relative animate-[floatUp_0.4s_ease-out]">
+                <!-- Window Header -->
+                <div class="bg-gradient-to-r from-blue-600 to-blue-500 p-3 rounded-t-2xl flex justify-between items-center border-b border-blue-400">
+                    <span class="text-white font-bold text-shadow flex items-center gap-2">
+                        <i class="fas fa-globe"></i> Our Mission Statement
+                    </span>
+                    <button onclick="closeMissionModal()" class="text-white hover:bg-red-500 hover:shadow-inner rounded-md px-2 transition">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <!-- Window Content -->
+                <div class="p-8 bg-white/80 rounded-b-2xl">
+                    <div class="flex gap-6 items-start">
+                        <div class="hidden md:block text-6xl text-green-500 opacity-80">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <div class="space-y-4">
+                            <h3 class="text-2xl font-bold text-[#0A4795]">Empowering Student Action</h3>
+                            <p class="text-gray-700 leading-relaxed">
+                                The mission of the <strong>TCSIS Environment Council</strong> is to promote environmental awareness, responsibility, and sustainable practices within our school community. We strive to empower students to become active stewards of the planet by leading initiatives that protect natural resources, reduce waste, and inspire positive environmental change.
+                            </p>
+                            <p class="text-gray-700 leading-relaxed">
+                                Through collaboration, education, and hands-on action, the council aims to:
+                            </p>
+                            <ul class="list-disc pl-5 space-y-2 text-gray-700">
+                                <li>Foster a culture of sustainability across the school.</li>
+                                <li>Encourage environmentally responsible habits among students, staff, and families.</li>
+                                <li>Organize projects that address real environmental challenges, such as recycling, conservation, and climate awareness.</li>
+                                <li>Build a community that values respect for nature, innovation, and long-term ecological well-being.</li>
+                            </ul>
+                            <p class="text-gray-700 font-semibold italic mt-2">
+                                Together, we work to create a cleaner, greener, and more sustainable future for TCSIS and beyond.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 flex justify-end">
+                        <button onclick="closeMissionModal()" class="btn-gloss px-6 py-2 rounded-lg font-bold text-sm">Close Window</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Learn More Modal - Content kept for detail -->
+        <div id="learn-more-modal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4">
+            <!-- Backdrop -->
+            <div class="absolute inset-0 bg-black/30 backdrop-blur-sm" onclick="closeLearnMoreModal()"></div>
+            
+            <!-- Modal Window -->
+            <div class="glass-panel w-full max-w-3xl p-0 relative animate-[floatUp_0.4s_ease-out] max-h-[90vh] flex flex-col">
+                <!-- Window Header -->
+                <div class="bg-gradient-to-r from-green-600 to-green-500 p-3 rounded-t-2xl flex justify-between items-center border-b border-green-400 flex-shrink-0">
+                    <span class="text-white font-bold text-shadow flex items-center gap-2">
+                        <i class="fas fa-info-circle"></i> About Us
+                    </span>
+                    <button onclick="closeLearnMoreModal()" class="text-white hover:bg-red-500 hover:shadow-inner rounded-md px-2 transition">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <!-- Window Content (Scrollable) -->
+                <div class="p-8 bg-white/95 rounded-b-2xl overflow-y-auto">
+                     <h3 class="text-2xl font-bold text-[#0A4795] mb-4">Learn More About the TCSIS Environment Council</h3>
+                     <p class="text-gray-700 leading-relaxed mb-6">
+                        The TCSIS Environment Council is a student-driven group dedicated to making our school a cleaner, greener, and more eco-friendly place. We believe that real change starts with education, teamwork, and everyday actions that protect our planet.
+                     </p>
+
+                     <div class="space-y-6">
+                        <!-- Who We Are -->
+                        <div>
+                            <h4 class="text-xl font-bold text-green-600 mb-2 flex items-center gap-2"><i class="fas fa-users"></i> Who We Are</h4>
+                            <p class="text-gray-700">We are a team of committed students and teachers who care deeply about the environment. Our members come from different grade levels and backgrounds, but we all share one goal: to create a more sustainable school community.</p>
+                        </div>
+
+                        <!-- What We Do -->
+                        <div>
+                            <h4 class="text-xl font-bold text-green-600 mb-2 flex items-center gap-2"><i class="fas fa-tasks"></i> What We Do</h4>
+                            <p class="text-gray-700 mb-2">The council leads a wide range of environmental programs and school-wide initiatives, including:</p>
+                            <ul class="list-disc pl-5 space-y-2 text-gray-700">
+                                <li><strong>Recycling and Waste Reduction:</strong> Improving waste sorting, organizing recycling drives, and reducing single-use plastics.</li>
+                                <li><strong>Campus Clean-Ups:</strong> Keeping our school grounds and surrounding areas litter-free.</li>
+                                <li><strong>Awareness Campaigns:</strong> Hosting events, presentations, and theme weeks to teach students about topics like climate change, conservation, and biodiversity.</li>
+                                <li><strong>Green Projects:</strong> Planting trees, gardening activities, and exploring ways to make our campus more environmentally friendly.</li>
+                                <li><strong>Student Leadership Opportunities:</strong> Giving students the chance to lead projects, share ideas, and make a real impact in their school.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Why It Matters -->
+                        <div>
+                            <h4 class="text-xl font-bold text-green-600 mb-2 flex items-center gap-2"><i class="fas fa-heart"></i> Why It Matters</h4>
+                            <p class="text-gray-700">Environmental issues such as pollution, climate change, and habitat loss affect everyone. By joining the Environment Council, students learn how to take meaningful action and develop habits that protect the world we live in. Our work helps the entire TCSIS community become more aware, responsible, and prepared to make sustainable choices.</p>
+                        </div>
+
+                        <!-- Our Vision -->
+                        <div class="bg-blue-50 p-4 rounded-xl border border-blue-200">
+                            <h4 class="text-xl font-bold text-[#0A4795] mb-2 flex items-center gap-2"><i class="fas fa-eye"></i> Our Vision</h4>
+                            <p class="text-gray-700 italic">We envision a school where sustainability is part of everyday life—where students feel empowered, nature is respected, and our community leads by example in creating a greener future.</p>
+                        </div>
+                     </div>
+                     
+                     <div class="mt-8 flex justify-end">
+                        <button onclick="closeLearnMoreModal()" class="btn-gloss px-6 py-2 rounded-lg font-bold text-sm">Close Window</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NEW: Green Impact Stats Section (Updated Grid) -->
+        <section id="stats" class="mb-12">
+            <h3 class="text-center text-2xl font-bold text-[#0A4795] mb-6 drop-shadow-sm">Our Impact Tracker 2025-2026</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Stat 1: Bottles Recycled (Updated to 200) -->
+                <div class="glass-panel p-6 flex items-center justify-between transform hover:scale-105 transition duration-300 group">
+                    <div>
+                        <p class="text-sm font-bold text-gray-500 uppercase tracking-wide">Bottles Recycled</p>
+                        <p class="text-4xl font-extrabold text-blue-600 mt-1">200</p>
+                    </div>
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-blue-500 text-2xl shadow-inner group-hover:bg-blue-500 group-hover:text-white transition ease-in-out duration-300">
+                        <i class="fas fa-wine-bottle"></i>
+                    </div>
+                </div>
+                <!-- Stat 2: Water Saved (Kept as is) -->
+                <div class="glass-panel p-6 flex items-center justify-between transform hover:scale-105 transition duration-300 group">
+                    <div>
+                        <p class="text-sm font-bold text-gray-500 uppercase tracking-wide">Litres of Water Saved</p>
+                        <p class="text-4xl font-extrabold text-green-600 mt-1">450</p>
+                    </div>
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center text-green-500 text-2xl shadow-inner group-hover:bg-green-500 group-hover:text-white transition ease-in-out duration-300">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                </div>
+                <!-- Stat 3 (Removed: Awareness Workshops Held) -->
+            </div>
+        </section>
+
+        <!-- Grid Layout for Widgets -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+
+            <!-- Left Column: Agenda + Student Voice -->
+            <div id="agenda" class="md:col-span-4 space-y-6">
+                <div class="glass-panel p-6 h-full flex flex-col gap-6">
+                    <!-- Agenda -->
+                    <div>
+                        <div class="flex items-center justify-between mb-4 border-b border-gray-300 pb-2">
+                            <h3 class="text-2xl font-bold text-[#0A4795] flex items-center gap-2">
+                                <i class="fas fa-clipboard-list text-yellow-500"></i> Agenda
+                            </h3>
+                            <span class="text-xs bg-red-500 text-white px-2 py-1 rounded shadow-inner">Live</span>
+                        </div>
+
+                        <div class="space-y-4">
+                            
+                            <!-- Agenda Item 1: Beach Cleanup (Updated Time) -->
+                            <div class="bg-gradient-to-r from-blue-50 to-cyan-50 p-3 rounded-lg border border-white shadow-sm hover:bg-white/80 transition cursor-pointer relative overflow-hidden group">
+                                <div class="absolute top-0 right-0 w-8 h-8 bg-black opacity-5 rounded-bl-full"></div>
+                                <div class="flex justify-between items-start relative z-10">
+                                    <div>
+                                        <h4 class="font-bold text-gray-800 flex items-center gap-2 group-hover:text-blue-700 transition">
+                                            <i class="fas fa-umbrella-beach text-blue-600"></i> Al Mamzar Beach Cleanup
+                                        </h4>
+                                        <p class="text-sm text-gray-600">Off-Campus Event</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="block text-xs font-bold text-[#0A4795]">FEB 11</span>
+                                        <span class="block text-xs text-gray-500">08:00 AM</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Agenda Item 2: Go-Green Fair -->
+                            <div class="bg-gradient-to-r from-blue-50 to-green-50 p-3 rounded-lg border border-white shadow-sm hover:bg-white/80 transition cursor-pointer relative overflow-hidden group">
+                                <div class="absolute top-0 right-0 w-8 h-8 bg-black opacity-5 rounded-bl-full"></div>
+                                <div class="flex justify-between items-start relative z-10">
+                                    <div>
+                                        <h4 class="font-bold text-gray-800 flex items-center gap-2 group-hover:text-green-700 transition">
+                                            <i class="fas fa-tractor text-green-600"></i> Go-Green Fair!
+                                        </h4>
+                                        <p class="text-sm text-gray-600">Eco-Market & Workshops</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="block text-xs font-bold text-[#0A4795]">JUN 1</span>
+                                        <span class="block text-xs text-gray-500">All Day</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Agenda Item 3: Upcoming UAE National Day (2025) -->
+                            <div class="bg-gradient-to-r from-red-50 to-green-50 p-3 rounded-lg border border-white shadow-sm hover:bg-white/80 transition cursor-pointer relative overflow-hidden group">
+                                <div class="absolute top-0 right-0 w-8 h-8 bg-black opacity-5 rounded-bl-full"></div>
+                                <div class="flex justify-between items-start relative z-10">
+                                    <div>
+                                        <h4 class="font-bold text-gray-800 flex items-center gap-2 group-hover:text-red-700 transition">
+                                            <i class="fas fa-flag-checkered text-red-600"></i> UAE National Day Cleanup
+                                        </h4>
+                                        <p class="text-sm text-gray-600">School Grounds Event</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="block text-xs font-bold text-[#0A4795]">NOV 27</span>
+                                        <span class="block text-xs text-gray-500">08:00 AM</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="w-full mt-4 btn-gloss py-2 rounded-lg text-sm font-bold">View Full Schedule</button>
+                    </div>
+
+                    <!-- Student Voice Widget -->
+                    <div class="mt-4 pt-6 border-t border-gray-300">
+                        <h3 class="text-lg font-bold text-[#0A4795] mb-3 flex items-center gap-2">
+                            <i class="fas fa-comment-dots text-purple-500"></i> Student Voice
+                        </h3>
+                        <p class="text-xs text-gray-600 mb-3">Have a green idea? Tell us!</p>
+                        <form onsubmit="alert('Thank you for your suggestion! The council will review it.'); return false;" class="space-y-3">
+                            <input type="text" placeholder="Your Name" class="aero-input w-full p-2 text-sm" required>
+                            <input type="text" placeholder="Year Group" class="aero-input w-full p-2 text-sm" required>
+                            <textarea placeholder="My eco-friendly idea is..." class="aero-input w-full p-2 text-sm h-20 resize-none" required></textarea>
+                            <button type="submit" class="btn-gloss btn-gloss-purple w-full py-2 rounded-lg text-sm font-bold">Submit Idea</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calendar & Plans (Right Column) -->
+            <div class="md:col-span-8 space-y-6">
+                
+                <!-- Calendar Widget (No Longer Scrollable) -->
+                <div id="calendar" class="glass-panel p-6">
+                    <h3 class="text-2xl font-bold text-[#0A4795] mb-4 flex items-center gap-2">
+                        <i class="far fa-calendar-alt text-green-600"></i> February 2026
+                    </h3>
+                    
+                    <div class="calendar-grid">
+                        <!-- Headers -->
+                        <div class="calendar-header">Sun</div>
+                        <div class="calendar-header">Mon</div>
+                        <div class="calendar-header">Tue</div>
+                        <div class="calendar-header">Wed</div>
+                        <div class="calendar-header">Thu</div>
+                        <div class="calendar-header">Fri</div>
+                        <div class="calendar-header">Sat</div>
+
+                        <!-- Days for Feb 2026 (Feb 1 is Sunday) -->
+                        <div class="calendar-day">1</div>
+                        <div class="calendar-day">2</div>
+                        <div class="calendar-day">3</div>
+                        <div class="calendar-day">4</div>
+                        <div class="calendar-day">5</div>
+                        <div class="calendar-day bg-red-100/50 text-red-700 font-bold">6</div>
+                        <div class="calendar-day">7</div>
+
+                        <div class="calendar-day">8</div>
+                        <div class="calendar-day">9</div>
+                        <div class="calendar-day">10</div>
+                        <!-- Beach Cleanup Highlight -->
+                        <div class="calendar-day active bg-gradient-to-br from-blue-100 via-cyan-100 to-black/10 border-blue-500 font-bold text-blue-700 relative overflow-hidden">
+                            11
+                            <div class="absolute bottom-0 right-0 w-2 h-2 bg-blue-500 rounded-full m-1"></div>
+                        </div>
+                        <div class="calendar-day">12</div>
+                        <div class="calendar-day bg-red-100/50 text-red-700 font-bold">13</div>
+                        <div class="calendar-day">14</div>
+
+                        <div class="calendar-day">15</div>
+                        <div class="calendar-day">16</div>
+                        <div class="calendar-day">17</div>
+                        <div class="calendar-day">18</div>
+                        <div class="calendar-day">19</div>
+                        <div class="calendar-day bg-red-100/50 text-red-700 font-bold">20</div>
+                        <div class="calendar-day">21</div>
+
+                        <div class="calendar-day">22</div>
+                        <div class="calendar-day">23</div>
+                        <div class="calendar-day">24</div>
+                        <div class="calendar-day">25</div>
+                        <div class="calendar-day">26</div>
+                        <div class="calendar-day bg-red-100/50 text-red-700 font-bold">27</div>
+                        <div class="calendar-day">28</div>
+                    </div>
+                </div>
+
+                <!-- Strategic Plans Section (Green Roof Removed) -->
+                <div id="plans" class="glass-panel p-6">
+                    <h3 class="text-2xl font-bold text-[#0A4795] mb-6 flex items-center gap-2">
+                        <i class="fas fa-globe-americas text-blue-400"></i> Strategic Plans 25/26
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Plan Card 1: Zero Waste Initiative -->
+                        <div class="bg-gradient-to-br from-white to-gray-100 p-4 rounded-xl border border-white shadow-md relative overflow-hidden group hover:scale-[1.05] transition duration-300">
+                            <div class="absolute top-0 right-0 w-16 h-16 bg-green-400 opacity-20 rounded-bl-full group-hover:scale-125 transition"></div>
+                            <div class="text-4xl text-green-500 mb-2 drop-shadow-sm group-hover:text-green-600 transition">
+                                <i class="fas fa-recycle"></i>
+                            </div>
+                            <h4 class="text-lg font-bold text-gray-800">Zero Waste Initiative</h4>
+                            <p class="text-sm text-gray-600 mt-1">Implementing comprehensive recycling bins in every classroom and cafeteria by Term 2.</p>
+                            <div class="mt-3 w-full bg-gray-200 rounded-full h-2.5 dark:bg-gray-300 shadow-inner">
+                                <div class="bg-green-500 h-2.5 rounded-full" style="width: 45%"></div>
+                            </div>
+                            <span class="text-xs text-gray-500 mt-1 block">45% Complete</span>
+                        </div>
+
+                        <!-- Plan Card 2: Water Conservation -->
+                        <div class="bg-gradient-to-br from-white to-gray-100 p-4 rounded-xl border border-white shadow-md relative overflow-hidden group hover:scale-[1.05] transition duration-300">
+                            <div class="absolute top-0 right-0 w-16 h-16 bg-blue-400 opacity-20 rounded-bl-full group-hover:scale-125 transition"></div>
+                            <div class="text-4xl text-blue-500 mb-2 drop-shadow-sm group-hover:text-blue-600 transition">
+                                <i class="fas fa-tint"></i>
+                            </div>
+                            <h4 class="text-lg font-bold text-gray-800">Water Conservation</h4>
+                            <p class="text-sm text-gray-600 mt-1">Installing sensor faucets in the FS and Primary washrooms to reduce water wastage.</p>
+                            <div class="mt-3 w-full bg-gray-200 rounded-full h-2.5 dark:bg-gray-300 shadow-inner">
+                                <div class="bg-blue-500 h-2.5 rounded-full" style="width: 15%"></div>
+                            </div>
+                            <span class="text-xs text-gray-500 mt-1 block">15% Complete</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- NEW: Eco-Gallery Section -->
+        <section id="gallery" class="mt-6 mb-6">
+            <h3 class="text-2xl font-bold text-[#0A4795] mb-6 text-center drop-shadow-sm">Gallery of Events</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Gallery Item 1: Beach Cleanup (Date Updated) -->
+                <div class="glass-panel p-2 hover:scale-[1.02] transition duration-300">
+                    <div class="h-48 rounded-xl img-placeholder-container relative overflow-hidden" 
+                         style="background-image: url('https://placehold.co/600x400/007bff/ffffff?text=Beach+Cleanup');">
+                        <i class="fas fa-trash-alt absolute inset-0 text-white opacity-40 text-8xl flex items-center justify-center"></i>
+                        <div class="absolute inset-0 bg-black/10"></div>
+                        <div class="absolute bottom-0 left-0 w-full p-3 bg-white/70 backdrop-blur-sm">
+                            <p class="font-bold text-[#0A4795] text-sm">Al Mamzar Beach Cleanup</p>
+                            <p class="text-xs text-gray-600">February 11, 2026</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 2: Go-Green Fair -->
+                <div class="glass-panel p-2 hover:scale-[1.02] transition duration-300">
+                    <div class="h-48 rounded-xl img-placeholder-container relative overflow-hidden"
+                         style="background-image: url('https://placehold.co/600x400/32CD32/ffffff?text=Go-Green+Fair');">
+                        <i class="fas fa-tractor absolute inset-0 text-white opacity-40 text-8xl flex items-center justify-center"></i>
+                        <div class="absolute inset-0 bg-black/10"></div>
+                        <div class="absolute bottom-0 left-0 w-full p-3 bg-white/70 backdrop-blur-sm">
+                            <p class="font-bold text-[#0A4795] text-sm">Go-Green Fair</p>
+                            <p class="text-xs text-gray-600">June 1, 2026</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 3: Upcycled Fashion Show -->
+                <div class="glass-panel p-2 hover:scale-[1.02] transition duration-300">
+                    <div class="h-48 rounded-xl img-placeholder-container relative overflow-hidden"
+                         style="background-image: url('https://placehold.co/600x400/9933cc/ffffff?text=Upcycled+Fashion+Show');">
+                        <i class="fas fa-tshirt absolute inset-0 text-white opacity-40 text-8xl flex items-center justify-center"></i>
+                        <div class="absolute inset-0 bg-black/10"></div>
+                        <div class="absolute bottom-0 left-0 w-full p-3 bg-white/70 backdrop-blur-sm">
+                            <p class="font-bold text-[#0A4795] text-sm">Upcycled Fashion Show</p>
+                            <p class="text-xs text-red-600 font-bold">Coming Soon!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section class="mt-6 glass-panel p-6">
+            <h3 class="text-2xl font-bold text-[#0A4795] mb-6 text-center">Meet The Council</h3>
+            <div class="flex flex-wrap justify-center gap-8">
+                <!-- Member 1 -->
+                <div class="text-center group">
+                    <div class="w-24 h-24 bg-gray-200 rounded-full mx-auto mb-2 border-4 border-white shadow-lg overflow-hidden relative">
+                         <div class="w-full h-full bg-gradient-to-tr from-blue-300 to-cyan-100 flex items-center justify-center text-4xl text-white">
+                            <i class="fas fa-user"></i>
+                         </div>
+                         <!-- Gloss shine -->
+                         <div class="absolute top-0 left-0 w-full h-1/2 bg-white opacity-30 rounded-t-full"></div>
+                    </div>
+                    <h4 class="font-bold text-gray-800">Nessim Hany</h4>
+                    <p class="text-xs text-gray-500">Year 7B Leader</p>
+                </div>
+                <!-- Member 2 -->
+                <div class="text-center group">
+                    <div class="w-24 h-24 bg-gray-200 rounded-full mx-auto mb-2 border-4 border-white shadow-lg overflow-hidden relative">
+                         <div class="w-full h-full bg-gradient-to-tr from-green-300 to-lime-100 flex items-center justify-center text-4xl text-white">
+                            <i class="fas fa-user"></i>
+                         </div>
+                         <div class="absolute top-0 left-0 w-full h-1/2 bg-white opacity-30 rounded-t-full"></div>
+                    </div>
+                    <h4 class="font-bold text-gray-800">Aliza Fatima</h4>
+                    <p class="text-xs text-gray-500">Year 9A Vice Leader</p>
+                </div>
+                 <!-- Member 3 -->
+                 <div class="text-center group">
+                    <div class="w-24 h-24 bg-gray-200 rounded-full mx-auto mb-2 border-4 border-white shadow-lg overflow-hidden relative">
+                         <div class="w-full h-full bg-gradient-to-tr from-yellow-300 to-orange-100 flex items-center justify-center text-4xl text-white">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                         </div>
+                         <div class="absolute top-0 left-0 w-full h-1/2 bg-white opacity-30 rounded-t-full"></div>
+                    </div>
+                    <h4 class="font-bold text-gray-800">Ms. Karuna Mahajan</h4>
+                    <p class="text-xs text-gray-500">HOD Mentor</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Glossy Footer -->
+    <footer class="mt-12 glass-panel rounded-b-none border-b-0 py-8 text-center relative overflow-hidden">
+        <div class="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-green-200/40 to-transparent"></div>
+        <p class="text-[#0A4795] font-bold text-lg">The City School International Sharjah</p>
+        <p class="text-sm text-gray-600">"I Am To Learn" - Creating Compassionate & Responsible Citizens</p>
+        <div class="mt-4 flex justify-center gap-4 text-gray-500">
+            <a href="#" class="hover:text-blue-600 transition"><i class="fab fa-facebook"></i></a>
+            <a href="#" class="hover:text-pink-600 transition"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="hover:text-blue-400 transition"><i class="fab fa-twitter"></i></a>
+        </div>
+        <p class="text-xs text-gray-400 mt-4">© 2026 Environment Council. Designed with Frutiger Aero Nostalgia.</p>
+    </footer>
+
+    <!-- Script to Generate Random Bubbles -->
+    <script>
+        // --- Bubbles Logic ---
+        const bubbleContainer = document.getElementById('bubbles-container');
+        
+        function createBubble() {
+            const bubble = document.createElement('div');
+            bubble.classList.add('bubble');
+            const size = Math.random() * 60 + 20;
+            bubble.style.width = `${size}px`;
+            bubble.style.height = `${size}px`;
+            bubble.style.left = `${Math.random() * 100}%`;
+            const duration = Math.random() * 10 + 10;
+            bubble.style.animationDuration = `${duration}s`;
+            bubbleContainer.appendChild(bubble);
+            // Ensure the bubble element is removed after its animation cycle
+            setTimeout(() => { bubble.remove(); }, duration * 1000);
+        }
+        for(let i=0; i<15; i++) { createBubble(); }
+        setInterval(createBubble, 2000);
+
+        // --- Modal Logic (Kept functional) ---
+        function openMissionModal() {
+            document.getElementById('mission-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMissionModal() {
+            document.getElementById('mission-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function openLearnMoreModal() {
+            document.getElementById('learn-more-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLearnMoreModal() {
+            document.getElementById('learn-more-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+    </script>
+</body>
+</html>
